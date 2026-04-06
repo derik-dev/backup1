@@ -1,0 +1,220 @@
+/* Removido o overlay para manter 100% de visibilidade da imagem */
+.heroSection {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 6rem 5% 2rem;
+  background-color: transparent;
+}
+
+.glowTopLeft, .glowBottomRight {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(150px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.glowTopLeft {
+  top: -20%;
+  left: -10%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(0, 188, 212, 0.25) 0%, transparent 60%);
+}
+
+.glowBottomRight {
+  bottom: -20%;
+  right: -10%;
+  width: 70vw;
+  height: 70vw;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, rgba(0, 188, 212, 0.1) 40%, transparent 60%);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  z-index: 10;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.textContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 700px;
+}
+
+@media (max-width: 1024px) {
+  .textContent {
+    margin: 0 auto;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 30px;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 188, 212, 0.3);
+  color: var(--brand-accent);
+  align-self: flex-start;
+}
+
+@media (max-width: 1024px) {
+  .badge {
+    align-self: center;
+  }
+}
+
+.headline {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.headlineSmall {
+  font-size: 0.5em; /* makes it smaller relative to the headline */
+  font-weight: 500;
+  display: block; /* makes it break to the next line naturally */
+  margin-bottom: 0.2em; /* adds spacing before the blue text */
+  color: #E0E0E0; /* slight grey off-white for contrast */
+}
+
+.headlineBlue {
+  color: var(--brand-blue, #0A66C2);
+}
+
+.subheadline {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: #B0B0B0;
+  line-height: 1.6;
+  max-width: 550px;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .buttonGroup {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .primaryBtn, .secondaryBtn {
+    justify-content: center;
+  }
+}
+
+.primaryBtn {
+  background: #ffffff;
+  color: var(--brand-blue);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: all 0.3s ease;
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+}
+
+.secondaryBtn {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.secondaryBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.mediaContent {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .mediaContent {
+    justify-content: center;
+    padding-right: 0;
+    margin-top: 2rem;
+  }
+}
+
+.floatingSocials {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 20;
+}
+
+@media (max-width: 1200px) {
+  .floatingSocials {
+    display: none;
+  }
+}
+
+.socialIcon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a3a3a3;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s;
+}
+
+.socialIcon:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateX(-5px);
+}

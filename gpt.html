@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imparis Solutions – Soluções Inteligentes para Negócios</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --red: #c0202a;
+        --red-dark: #8f1219;
+        --navy: #1e3a5f;
+        --navy-mid: #2a4f7a;
+        --gray-dark: #2c2c2c;
+        --gray-mid: #444444;
+        --gray-light: #f4f4f4;
+        --white: #ffffff;
+        --accent: #3b6ea5;
+        --text: #1a1a1a;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Barlow", sans-serif;
+        color: var(--text);
+        background: #0d0d0d;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(13, 13, 13, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(192, 32, 42, 0.3);
+        padding: 0 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 70px;
+      }
+      .nav-logo {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 900;
+        letter-spacing: 2px;
+      }
+      .nav-logo span {
+        color: var(--red);
+      }
+      .nav-logo em {
+        color: #fff;
+        font-style: normal;
+      }
+      nav ul {
+        display: flex;
+        gap: 36px;
+        list-style: none;
+      }
+      nav ul a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      nav ul a:hover {
+        color: var(--red);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        background: linear-gradient(
+          135deg,
+          #0d0d0d 0%,
+          #0d1929 50%,
+          #0d0d0d 100%
+        );
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 100px 5% 60px;
+      }
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(192, 32, 42, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(192, 32, 42, 0.05) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .hero-orbs {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(30, 58, 95, 0.3) 0%,
+          transparent 70%
+        );
+        top: -100px;
+        right: -100px;
+        animation: float 8s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-30px);
+        }
+      }
+
+      .hero-content {
+        text-align: center;
+        max-width: 900px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* IMAGE PLACEHOLDER hero */
+      .img-placeholder {
+        background: rgba(255, 255, 255, 0.04);
+        border: 2px dashed rgba(192, 32, 42, 0.4);
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .img-placeholder svg {
+        opacity: 0.3;
+      }
+
+      .hero-logo-area {
+        width: 260px;
+        height: 80px;
+        margin: 0 auto 40px;
+      }
+      .hero-logo-area .img-placeholder {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+      }
+
+      .hero-map {
+        width: 100%;
+        max-width: 700px;
+        height: 320px;
+        margin: 0 auto 40px;
+      }
+
+      .hero-flags {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        margin-bottom: 36px;
+      }
+      .flag-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .flag-box {
+        width: 50px;
+        height: 34px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .flag-pt {
+        background: linear-gradient(90deg, #006600 40%, #ff0000 40%);
+      }
+      .flag-ch {
+        background: #ff0000;
+        position: relative;
+      }
+      .flag-ch::before,
+      .flag-ch::after {
+        content: "";
+        position: absolute;
+        background: white;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .flag-ch::before {
+        width: 60%;
+        height: 20%;
+      }
+      .flag-ch::after {
+        width: 20%;
+        height: 60%;
+      }
+      .flag-br {
+        background: linear-gradient(160deg, #009b3a 35%, #009b3a 35%);
+        position: relative;
+        overflow: hidden;
+      }
+      .flag-br::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 0;
+        height: 0;
+        border-left: 25px solid transparent;
+        border-right: 25px solid transparent;
+        border-bottom: 34px solid #fedf00;
+      }
+      .flag-label {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .hero-headline {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.05;
+        letter-spacing: -0.5px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+      }
+      .hero-headline .accent {
+        color: var(--red);
+      }
+      .hero-sub {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.7;
+        margin-bottom: 40px;
+        max-width: 650px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .btn-primary {
+        background: var(--red);
+        color: #fff;
+        border: none;
+        padding: 16px 44px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        border-radius: 3px;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        margin-bottom: 16px;
+      }
+      .btn-primary:hover {
+        background: var(--red-dark);
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 14px 36px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        border-radius: 3px;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        margin-left: 12px;
+      }
+      .btn-outline:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+
+      .hero-tagline {
+        margin-top: 60px;
+        border-top: 1px solid rgba(192, 32, 42, 0.3);
+        padding-top: 30px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(1rem, 2.5vw, 1.5rem);
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.85);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        padding: 100px 5%;
+      }
+
+      .section-label {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--red);
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+      .section-text {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.6);
+        max-width: 600px;
+        margin-top: 16px;
+      }
+
+      /* ── QUEM SOMOS ── */
+      .about {
+        background: #111118;
+      }
+      .about-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .about-image {
+        height: 420px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .about .section-title {
+        color: #fff;
+      }
+      .about-highlight {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--red);
+        margin: 20px 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .about-bold {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.85);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-left: 3px solid var(--red);
+        padding-left: 16px;
+        margin-top: 20px;
+        line-height: 1.5;
+      }
+
+      /* ── SERVICES ── */
+      .services {
+        background: #0d0d0d;
+      }
+      .services-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .services-header .section-title {
+        color: #fff;
+      }
+      .services-header .section-text {
+        margin: 16px auto 0;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .service-card {
+        background: #111118;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 0;
+        cursor: pointer;
+        transition: transform 0.2s;
+        overflow: hidden;
+        position: relative;
+      }
+      .service-card:hover {
+        transform: translateY(-4px);
+      }
+      .service-card:hover .service-card-overlay {
+        opacity: 1;
+      }
+      .service-card-img {
+        height: 180px;
+      }
+      .service-card-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(192, 32, 42, 0.15);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .service-card-body {
+        padding: 24px;
+      }
+      .service-card-num {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.7rem;
+        color: var(--red);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .service-card-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .service-card-desc {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.6;
+      }
+      .service-card-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--red);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-top: 16px;
+      }
+
+      /* ── DIFFERENTIALS ── */
+      .differentials {
+        background: var(--navy);
+      }
+      .diff-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: start;
+      }
+      .differentials .section-title {
+        color: #fff;
+      }
+      .diff-list {
+        list-style: none;
+        margin-top: 40px;
+      }
+      .diff-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .diff-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        border-radius: 50%;
+        background: rgba(192, 32, 42, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .diff-icon svg {
+        color: var(--red);
+      }
+      .diff-item-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .diff-item-text {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 4px;
+      }
+      .diff-image {
+        height: 460px;
+        border-radius: 8px;
+        position: relative;
+      }
+      .diff-image::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: 10px;
+        border: 2px solid var(--red);
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      /* ── PROCESS ── */
+      .process {
+        background: #111118;
+      }
+      .process-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .process-header .section-title {
+        color: #fff;
+      }
+      .process-steps {
+        display: flex;
+        gap: 0;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .process-steps::before {
+        content: "";
+        position: absolute;
+        top: 36px;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: linear-gradient(90deg, var(--red) 0%, var(--navy) 100%);
+      }
+      .process-step {
+        flex: 1;
+        text-align: center;
+        padding: 0 16px;
+      }
+      .step-num {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        position: relative;
+        z-index: 1;
+        border: 4px solid #111118;
+      }
+      .step-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .step-desc {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.5;
+      }
+
+      /* ── PORTFOLIO ── */
+      .portfolio {
+        background: #0d0d0d;
+      }
+      .portfolio-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .portfolio-header .section-title {
+        color: #fff;
+      }
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .portfolio-item {
+        border-radius: 6px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+      }
+      .portfolio-item-large {
+        grid-column: span 2;
+      }
+      .portfolio-img {
+        height: 250px;
+      }
+      .portfolio-item-large .portfolio-img {
+        height: 350px;
+      }
+      .portfolio-item-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+        padding: 30px 20px 16px;
+        color: #fff;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      /* ── EVENTS ── */
+      .events {
+        background: #111118;
+      }
+      .events-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .events .section-title {
+        color: #fff;
+      }
+      .events-image {
+        height: 400px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .events-list {
+        margin-top: 30px;
+      }
+      .event-item {
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .event-badge {
+        background: rgba(192, 32, 42, 0.15);
+        border: 1px solid rgba(192, 32, 42, 0.3);
+        border-radius: 4px;
+        padding: 4px 10px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--red);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .event-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+        text-transform: uppercase;
+      }
+      .event-desc {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 2px;
+      }
+
+      /* ── CTA FINAL ── */
+      .cta-final {
+        background: linear-gradient(135deg, var(--red-dark), var(--red));
+        text-align: center;
+        padding: 120px 5%;
+      }
+      .cta-final .section-title {
+        color: #fff;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+      }
+      .cta-final .section-text {
+        color: rgba(255, 255, 255, 0.75);
+        margin: 20px auto 40px;
+      }
+      .btn-white {
+        background: #fff;
+        color: var(--red);
+        padding: 18px 52px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .btn-white:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: #080808;
+        padding: 60px 5% 30px;
+        border-top: 1px solid rgba(192, 32, 42, 0.2);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .footer-brand .nav-logo {
+        font-size: 2rem;
+      }
+      .footer-brand p {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.35);
+        margin-top: 12px;
+        line-height: 1.7;
+      }
+      .footer-col h4 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.3);
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+      .footer-col ul a {
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: none;
+        font-size: 0.88rem;
+        transition: color 0.2s;
+      }
+      .footer-col ul a:hover {
+        color: var(--red);
+      }
+      .footer-bottom {
+        max-width: 1200px;
+        margin: 48px auto 0;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.25);
+      }
+      .footer-nif {
+        line-height: 1.6;
+      }
+      .socials {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .social-link {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.4);
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        text-decoration: none;
+      }
+      .social-link:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+
+      /* ICON helper */
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* ── IMG PLACEHOLDER LIGHT ── */
+      .img-ph-dark {
+        background: rgba(255, 255, 255, 0.03);
+        border: 2px dashed rgba(255, 255, 255, 0.12);
+      }
+
+      /* responsive */
+      @media (max-width: 900px) {
+        .about-inner,
+        .diff-inner,
+        .events-inner {
+          grid-template-columns: 1fr;
+        }
+        .portfolio-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .portfolio-item-large {
+          grid-column: span 2;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .process-steps {
+          flex-direction: column;
+          gap: 30px;
+        }
+        .process-steps::before {
+          display: none;
+        }
+        nav ul {
+          gap: 16px;
+        }
+      }
+      @media (max-width: 600px) {
+        nav ul {
+          display: none;
+        }
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+        .portfolio-item-large {
+          grid-column: span 1;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ══════════ NAV ══════════ -->
+    <nav>
+      <div class="nav-logo"><em>IMP</em><span>A</span><em>RIS</em></div>
+      <ul>
+        <li><a href="#sobre">Nossa Agência</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" id="inicio">
+      <div class="hero-grid"></div>
+      <div class="hero-orbs"></div>
+
+      <div class="hero-content">
+        <!-- Logo placeholder -->
+        <div class="hero-logo-area">
+          <div
+            class="img-placeholder"
+            style="width: 100%; height: 100%; flex-direction: row; gap: 12px"
+          >
+            <svg
+              class="icon"
+              style="width: 28px; height: 28px"
+              viewBox="0 0 24 24"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 21V9" />
+            </svg>
+            <span>Logo Imparis</span>
+          </div>
+        </div>
+
+        <!-- Map / network image -->
+        <div class="hero-map img-placeholder" style="border-radius: 12px">
+          <svg
+            class="icon"
+            style="width: 48px; height: 48px"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path
+              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+            />
+          </svg>
+          <span
+            >Mapa Global com Conexões entre Pessoas — Portugal · Suíça ·
+            Brasil</span
+          >
+        </div>
+
+        <!-- Flags -->
+        <div class="hero-flags">
+          <div class="flag-item">
+            <div class="flag-box flag-pt"></div>
+            <span class="flag-label">Portugal</span>
+          </div>
+          <div style="color: rgba(255, 255, 255, 0.2); font-size: 1.2rem">
+            ·
+          </div>
+          <div class="flag-item">
+            <div class="flag-box flag-ch"></div>
+            <span class="flag-label">Suíça</span>
+          </div>
+          <div style="color: rgba(255, 255, 255, 0.2); font-size: 1.2rem">
+            ·
+          </div>
+          <div class="flag-item">
+            <div class="flag-box flag-br"></div>
+            <span class="flag-label">Brasil</span>
+          </div>
+        </div>
+
+        <h1 class="hero-headline">
+          Soluções <span class="accent">Inteligentes</span><br />
+          para Escalar Negócios com<br />
+          Estratégia, Tecnologia e Posicionamento
+        </h1>
+        <p class="hero-sub">
+          Da estrutura ao crescimento. Construímos, organizamos e aceleramos
+          empresas através de soluções digitais, marketing e eventos
+          estratégicos.
+        </p>
+        <a href="#contato" class="btn-primary">Falar com um Especialista</a>
+        <a href="#servicos" class="btn-outline">Ver Serviços</a>
+
+        <p class="hero-tagline">
+          CRIAMOS SOLUÇÕES INTELIGENTES PARA ACELERAR, ORGANIZAR E ESCALAR O SEU
+          NEGÓCIO
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════ QUEM SOMOS ══════════ -->
+    <section class="about" id="sobre">
+      <div class="about-inner">
+        <div>
+          <p class="section-label">Nossa Agência</p>
+          <h2 class="section-title">Não somos<br />uma agência comum</h2>
+          <p class="section-text">
+            A Imparis nasce com um propósito claro: ajudar empresários a
+            organizarem, estruturarem e escalarem os seus negócios com
+            inteligência.
+          </p>
+          <p class="section-text" style="margin-top: 12px">
+            Mais do que executar tarefas, mergulhamos no negócio, entendemos a
+            essência da empresa e construímos soluções estratégicas que geram
+            crescimento real.
+          </p>
+          <p class="about-bold">
+            Não entregamos serviços isolados<br />Entregamos direção,
+            posicionamento e resultado
+          </p>
+        </div>
+        <div class="about-image img-placeholder img-ph-dark">
+          <svg
+            class="icon"
+            style="width: 48px; height: 48px"
+            viewBox="0 0 24 24"
+          >
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Imagem — Equipe Imparis em ação</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SERVIÇOS ══════════ -->
+    <section class="services" id="servicos">
+      <div class="services-header">
+        <p class="section-label">O que fazemos</p>
+        <h2 class="section-title" style="color: #fff">
+          Soluções completas para<br />negócios que querem crescer
+        </h2>
+        <p class="section-text">
+          Desde a criação à escala, oferecemos um ecossistema completo para
+          impulsionar empresas quer seja no digital ou presencial.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- SITES -->
+        <div class="service-card">
+          <div class="service-card-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+            <span style="font-size: 0.7rem"
+              >Site num notebook — estilo empresarial</span
+            >
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-body">
+            <div class="service-card-num">01 — Sites</div>
+            <div class="service-card-title">Máquinas de Conversão</div>
+            <div class="service-card-desc">
+              Não criamos sites. Construímos plataformas que captam a essência
+              do negócio e conduzem o cliente à decisão.
+            </div>
+            <div class="service-card-arrow">
+              Saiba mais
+              <svg
+                class="icon"
+                style="width: 14px; height: 14px"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- APP -->
+        <div class="service-card">
+          <div class="service-card-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="2" />
+              <path d="M12 18h.01" />
+            </svg>
+            <span style="font-size: 0.7rem"
+              >Pessoa acessando app no telemóvel</span
+            >
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-body">
+            <div class="service-card-num">02 — App</div>
+            <div class="service-card-title">Negócio na palma da mão</div>
+            <div class="service-card-desc">
+              Apps modernas, intuitivas e estratégicas que aproximam a sua marca
+              do cliente e aumentam a retenção.
+            </div>
+            <div class="service-card-arrow">
+              Saiba mais
+              <svg
+                class="icon"
+                style="width: 14px; height: 14px"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- CRM -->
+        <div class="service-card">
+          <div class="service-card-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M3 3h18v18H3z" />
+              <path d="M8 12h8M8 8h8M8 16h5" />
+            </svg>
+            <span style="font-size: 0.7rem"
+              >Dashboard CRM — interface de gestão</span
+            >
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-body">
+            <div class="service-card-num">03 — CRM</div>
+            <div class="service-card-title">Gestão Inteligente</div>
+            <div class="service-card-desc">
+              Sistemas que organizam clientes, funis e processos para que o
+              negócio funcione com mais eficiência.
+            </div>
+            <div class="service-card-arrow">
+              Saiba mais
+              <svg
+                class="icon"
+                style="width: 14px; height: 14px"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESIGN -->
+        <div class="service-card">
+          <div class="service-card-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path
+                d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"
+              />
+            </svg>
+            <span style="font-size: 0.7rem"
+              >Trabalhos de design gráfico e identidade visual</span
+            >
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-body">
+            <div class="service-card-num">04 — Design Gráfico</div>
+            <div class="service-card-title">Identidade Visual</div>
+            <div class="service-card-desc">
+              Logomarcas, materiais impressos e digitais que comunicam com
+              clareza e geram autoridade de marca.
+            </div>
+            <div class="service-card-arrow">
+              Saiba mais
+              <svg
+                class="icon"
+                style="width: 14px; height: 14px"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- REDES SOCIAIS -->
+        <div class="service-card">
+          <div class="service-card-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
+            </svg>
+            <span style="font-size: 0.7rem"
+              >Logos de redes sociais interligadas</span
+            >
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-body">
+            <div class="service-card-num">05 — Gestão de Redes Sociais</div>
+            <div class="service-card-title">Não é postar. É posicionar.</div>
+            <div class="service-card-desc">
+              5,6 bilhões de pessoas nas redes. Construímos estratégias que
+              geram autoridade e transformam seguidores em clientes.
+            </div>
+            <div class="service-card-arrow">
+              Saiba mais
+              <svg
+                class="icon"
+                style="width: 14px; height: 14px"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRÁFEGO PAGO -->
+        <div class="service-card">
+          <div class="service-card-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span style="font-size: 0.7rem"
+              >Análise de gráficos de ADS / Google Analytics</span
+            >
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-body">
+            <div class="service-card-num">06 — Tráfego Pago</div>
+            <div class="service-card-title">Apareça para as pessoas certas</div>
+            <div class="service-card-desc">
+              Campanhas estratégicas no Meta, Google, LinkedIn e YouTube com
+              foco em ROI e segmentação avançada.
+            </div>
+            <div class="service-card-arrow">
+              Saiba mais
+              <svg
+                class="icon"
+                style="width: 14px; height: 14px"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- LANÇAMENTOS -->
+        <div class="service-card">
+          <div class="service-card-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path
+                d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+              />
+            </svg>
+            <span style="font-size: 0.7rem"
+              >Pessoa desenhando estratégia em quadro de vidro</span
+            >
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-body">
+            <div class="service-card-num">07 — Lançamentos</div>
+            <div class="service-card-title">Conhecimento em negócio</div>
+            <div class="service-card-desc">
+              Estruturamos todo o lançamento digital: ebook, curso online,
+              mentoria ou produto — você tem a habilidade, nós cuidamos do
+              resto.
+            </div>
+            <div class="service-card-arrow">
+              Saiba mais
+              <svg
+                class="icon"
+                style="width: 14px; height: 14px"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVENTOS -->
+        <div class="service-card">
+          <div class="service-card-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span style="font-size: 0.7rem"
+              >Palestra corporativa com plateia cheia</span
+            >
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-body">
+            <div class="service-card-num">08 — Eventos</div>
+            <div class="service-card-title">Eventos que geram negócios</div>
+            <div class="service-card-desc">
+              Estruturamos e executamos eventos corporativos que fortalecem
+              marcas, criam conexões e geram oportunidades reais.
+            </div>
+            <div class="service-card-arrow">
+              Saiba mais
+              <svg
+                class="icon"
+                style="width: 14px; height: 14px"
+                viewBox="0 0 24 24"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ DIFERENCIAL ══════════ -->
+    <section class="differentials" id="diferencial">
+      <div class="diff-inner">
+        <div>
+          <p class="section-label">Por que nos escolher</p>
+          <h2 class="section-title">Por que escolher<br />a Imparis?</h2>
+          <ul class="diff-list">
+            <li>
+              <div class="diff-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <div>
+                <div class="diff-item-title">Pensamento Estratégico</div>
+                <div class="diff-item-text">
+                  Não apenas operacional — cada entrega começa com diagnóstico e
+                  estratégia.
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="diff-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path
+                    d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div class="diff-item-title">Equipa Multidisciplinar</div>
+                <div class="diff-item-text">
+                  Programadores, designers, especialistas em marketing e gestão
+                  num só lugar.
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="diff-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </div>
+              <div>
+                <div class="diff-item-title">Foco em Crescimento Real</div>
+                <div class="diff-item-text">
+                  Métricas, ROI e resultados concretos — não vaidades.
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="diff-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path
+                    d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div class="diff-item-title">Visão Internacional</div>
+                <div class="diff-item-text">
+                  Presente em Portugal, Suíça e Brasil — com capacidade de
+                  operar globalmente.
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="diff-icon">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </div>
+              <div>
+                <div class="diff-item-title">
+                  Integração Digital e Presencial
+                </div>
+                <div class="diff-item-text">
+                  Do digital ao palco — soluções que cobrem todos os cantos do
+                  negócio.
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div
+          class="diff-image img-placeholder img-ph-dark"
+          style="background: rgba(255, 255, 255, 0.02)"
+        >
+          <svg
+            class="icon"
+            style="width: 48px; height: 48px"
+            viewBox="0 0 24 24"
+          >
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+          <span>Imagem — Equipa trabalhando / escritório estratégico</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PROCESSO ══════════ -->
+    <section class="process">
+      <div class="process-header">
+        <p class="section-label">Como trabalhamos</p>
+        <h2 class="section-title" style="color: #fff">Nosso processo</h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <div class="step-title">Diagnóstico</div>
+          <div class="step-desc">
+            Mergulhamos no negócio, entendemos a essência e mapeamos
+            oportunidades.
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <div class="step-title">Estratégia</div>
+          <div class="step-desc">
+            Definimos objetivos, canais e soluções mais adequadas para escalar.
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <div class="step-title">Desenvolvimento</div>
+          <div class="step-desc">
+            Criamos e desenvolvemos as soluções com precisão e criatividade.
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <div class="step-title">Implementação</div>
+          <div class="step-desc">
+            Lançamos, integramos e ativamos cada solução com suporte total.
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">5</div>
+          <div class="step-title">Otimização</div>
+          <div class="step-desc">
+            Monitoramos, ajustamos e evoluímos continuamente para maximizar
+            resultados.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PORTFOLIO ══════════ -->
+    <section class="portfolio" id="portfolio">
+      <div class="portfolio-header">
+        <p class="section-label">Nosso trabalho</p>
+        <h2 class="section-title" style="color: #fff">Portfolio</h2>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-item portfolio-item-large">
+          <div
+            class="portfolio-img img-placeholder img-ph-dark"
+            style="height: 350px"
+          >
+            <svg
+              class="icon"
+              style="width: 40px; height: 40px"
+              viewBox="0 0 24 24"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 21V9" />
+            </svg>
+            <span>Site — Projeto Destaque</span>
+          </div>
+          <div class="portfolio-item-label">Sites & Plataformas Digitais</div>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2v4M12 18v4" />
+            </svg>
+            <span>Logomarca</span>
+          </div>
+          <div class="portfolio-item-label">Identidade Visual</div>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="2" />
+            </svg>
+            <span>App Mockup</span>
+          </div>
+          <div class="portfolio-item-label">Aplicativos</div>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>Campanha de Tráfego</span>
+          </div>
+          <div class="portfolio-item-label">Marketing Digital</div>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path
+                d="M15 10l4.553-2.069A1 1 0 0 1 21 8.82V15.18a1 1 0 0 1-1.447.89L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"
+              />
+            </svg>
+            <span>Vídeo Institucional</span>
+          </div>
+          <div class="portfolio-item-label">Produção Audiovisual</div>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-img img-placeholder img-ph-dark">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+            </svg>
+            <span>Evento Corporativo</span>
+          </div>
+          <div class="portfolio-item-label">Eventos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ EVENTOS ══════════ -->
+    <section class="events" id="eventos">
+      <div class="events-inner">
+        <div class="events-image img-placeholder img-ph-dark">
+          <svg
+            class="icon"
+            style="width: 48px; height: 48px"
+            viewBox="0 0 24 24"
+          >
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Foto de palestra / evento com plateia cheia</span>
+        </div>
+        <div>
+          <p class="section-label">Eventos</p>
+          <h2 class="section-title" style="color: #fff">
+            Eventos que<br />conectam e posicionam
+          </h2>
+          <p class="section-text">
+            Um evento bem estruturado não é custo — é uma ferramenta estratégica
+            de crescimento. A Imparis planeia e executa eventos do início ao
+            fim.
+          </p>
+          <div class="events-list">
+            <div class="event-item">
+              <span class="event-badge">Em Breve</span>
+              <div>
+                <div class="event-name">Jornada de Auto-Hipnose</div>
+                <div class="event-desc">
+                  Versão Online e Presencial — Formação Internacional
+                </div>
+              </div>
+            </div>
+            <div class="event-item">
+              <span class="event-badge">Corporativo</span>
+              <div>
+                <div class="event-name">Eventos de Networking</div>
+                <div class="event-desc">
+                  Conferências, convenções e kick-offs empresariais
+                </div>
+              </div>
+            </div>
+            <div class="event-item">
+              <span class="event-badge">Lançamentos</span>
+              <div>
+                <div class="event-name">Lançamento de Produtos</div>
+                <div class="event-desc">
+                  Eventos presenciais, híbridos e com influenciadores
+                </div>
+              </div>
+            </div>
+            <div class="event-item">
+              <span class="event-badge">Digital</span>
+              <div>
+                <div class="event-name">Webinars & Conferências Online</div>
+                <div class="event-desc">
+                  Plataformas de transmissão e eventos 100% digitais
+                </div>
+              </div>
+            </div>
+          </div>
+          <a
+            href="#contato"
+            class="btn-primary"
+            style="margin-top: 30px; display: inline-block"
+            >Organizar um Evento</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CTA FINAL ══════════ -->
+    <section class="cta-final" id="contato">
+      <p class="section-label" style="color: rgba(255, 255, 255, 0.6)">
+        Próximo Passo
+      </p>
+      <h2 class="section-title">
+        O próximo nível do seu negócio<br />começa com uma decisão
+      </h2>
+      <p class="section-text" style="max-width: 550px">
+        Se quer crescer com estratégia, organização e inteligência, fale com a
+        nossa equipa.
+      </p>
+      <a href="mailto:contacto@imparis.com" class="btn-white"
+        >Agendar Conversa</a
+      >
+    </section>
+
+    <!-- ══════════ FOOTER ══════════ -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <em>IMP</em><span>A</span><em>RIS</em>
+            <span style="font-size: 0.9rem; color: #555; font-weight: 400"
+              >SOLUTIONS</span
+            >
+          </div>
+          <p>
+            Soluções inteligentes para acelerar, organizar e escalar o seu
+            negócio. Portugal · Suíça · Brasil.
+          </p>
+          <div class="socials">
+            <a class="social-link" href="#" aria-label="Instagram">
+              <svg
+                class="icon"
+                style="width: 16px; height: 16px"
+                viewBox="0 0 24 24"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a class="social-link" href="#" aria-label="LinkedIn">
+              <svg
+                class="icon"
+                style="width: 16px; height: 16px"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a class="social-link" href="#" aria-label="Facebook">
+              <svg
+                class="icon"
+                style="width: 16px; height: 16px"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#">Sites</a></li>
+            <li><a href="#">Aplicativos</a></li>
+            <li><a href="#">CRM</a></li>
+            <li><a href="#">Design Gráfico</a></li>
+            <li><a href="#">Redes Sociais</a></li>
+            <li><a href="#">Tráfego Pago</a></li>
+            <li><a href="#">Lançamentos</a></li>
+            <li><a href="#">Eventos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <ul>
+            <li><a href="#">Nossa Agência</a></li>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li>
+              <a href="mailto:contacto@imparis.com">contacto@imparis.com</a>
+            </li>
+            <li><a href="#">+351 xxxxxxxxxx</a></li>
+            <li
+              style="
+                color: rgba(255, 255, 255, 0.3);
+                font-size: 0.82rem;
+                margin-top: 12px;
+                line-height: 1.6;
+              "
+            >
+              Rua São Tiago 376<br />
+              2415-543 Marrazes, Leiria<br />
+              Portugal
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-nif">
+          <strong>IMPARIS SOLUTIONS, LDA</strong> · NIF 519147995<br />
+          © 2025 Imparis Solutions. Todos os direitos reservados.
+        </div>
+        <div>Política de Privacidade · Termos de Uso</div>
+      </div>
+    </footer>
+  </body>
+</html>
